@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <style>
+    .nav-item {
+      margin-right: 4px !important;
+    }
+
+    .nav-item:last-child {
+      margin-right: 0 !important;
+    }
+  </style>
+</head>
+<body>
+  <nav th:fragment="nav" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+      <a class="navbar-brand text-white fw-bold" href="/">EventPro Management</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <!-- Show Login if not authenticated -->
+          <li class="nav-item" sec:authorize="isAnonymous()">
+            <a class="nav-link fw-medium" th:href="@{/login}">User Login</a>
+          </li>
+
+          <!-- Show Register if not authenticated -->
+          <li class="nav-item" sec:authorize="isAnonymous()">
+            <a class="nav-link fw-medium" th:href="@{/register}">User Register</a>
+          </li>
+
+          <!-- Show Admin Login if not authenticated -->
+          <li class="nav-item" sec:authorize="isAnonymous()">
+            <a class="nav-link btn btn-outline-success btn-sm text-white fw-medium" th:href="@{/admin-login}">Admin</a>
+          </li>
+
+          <!-- Show Logout if authenticated -->
+          <li class="nav-item" sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post">
+              <button type="submit" class="btn btn-link nav-link text-white fw-medium">Logout</button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>

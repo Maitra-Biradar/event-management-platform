@@ -1,0 +1,40 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Amenities Reservation App</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css} "/>
+	<style>
+	  body {
+	    font-family: 'Segoe UI', sans-serif;
+		color:#111;
+	  }
+	  .table-hover tbody tr:hover {
+	    background-color: #f5f5f5;
+	  }
+	  .card {
+	    border-radius: 1rem;
+	  }
+	</style>
+</head>
+<body>
+
+<div>
+    <div th:insert="fragments/nav :: nav"></div>
+
+	<div class="text-light" style="background-image: url('https://source.unsplash.com/1920x1080/?weddings,events');
+	                              background-size: cover; min-height: 100vh; padding-top: 15vh;">
+	  <div class="container text-center">
+		<h1 class="display-3 fw-bold text-dark">EventPro - Seamless Event Booking</h1>
+		<p class="lead text-dark">Book your events like Marriages, Birthdays, and Engagements with ease.</p>
+		<a href="/reservations" class="btn btn-primary btn-lg mt-3">Reserve an Event</a>
+	  </div>
+	</div>
+
+<script th:src="@{/webjars/jquery/3.0.0/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/1.12.9-1/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.0.0-2/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

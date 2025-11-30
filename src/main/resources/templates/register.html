@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Register</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+	<style>
+	  body {
+	    font-family: 'Segoe UI', sans-serif;
+		color:#111;
+	  }
+	  .table-hover tbody tr:hover {
+	    background-color: #f5f5f5;
+	  }
+	  .card {
+	    border-radius: 1rem;
+	  }
+	</style>
+</head>
+<body>
+<div th:insert="fragments/nav :: nav"></div>
+<div class="container" style="padding-top: 10vh; max-width: 500px;">
+	<!-- Improve form layout and validation -->
+	<h2 class="mb-4 text-primary">Register for EventPro</h2>
+	<form th:action="@{/register}" th:object="${user}" method="post" class="needs-validation" novalidate>
+	  <div class="form-group">
+	    <label for="fullName">Full Name</label>
+	    <input type="text" class="form-control" id="fullName" th:field="*{fullName}" required>
+	    <div class="invalid-feedback">Please enter your full name.</div>
+	  </div>
+	  <div class="form-group">
+	    <label for="username">Username</label>
+	    <input type="text" class="form-control" id="username" th:field="*{username}" required>
+	    <div class="invalid-feedback">Choose a unique username.</div>
+	  </div>
+	  <div class="form-group">
+	    <label for="password">Password</label>
+	    <input type="password" class="form-control" id="password" th:field="*{passwordHash}" required>
+	    <div class="invalid-feedback">Enter a secure password.</div>
+	  </div>
+	  <button type="submit" class="btn btn-success">Register</button>
+	</form>
+</div>
+
+<script th:src="@{/webjars/jquery/3.0.0/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/1.12.9-1/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.0.0-2/js/bootstrap.min.js}"></script>
+</body>
+</html>

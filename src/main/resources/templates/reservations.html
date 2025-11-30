@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Reservations</title>
+
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css} "/>
+	<style>
+	  body {
+	    font-family: 'Segoe UI', sans-serif;
+		color:#111;
+	  }
+	  .table-hover tbody tr:hover {
+	    background-color: #f5f5f5;
+	  }
+	  .card {
+	    border-radius: 1rem;
+	  }
+	</style>
+</head>
+<body>
+
+<div>
+    <div th:insert="fragments/nav :: nav"></div>
+    <div class="container" style="padding-top: 10vh; display: flex; flex-direction: column; align-items: center;">
+		<!-- Update headings and table headers -->
+		<h3 class="mb-4">Welcome, <span th:text="${session.user.getFullName()}"></span>!</h3>
+		<div class="card shadow-sm mb-4">
+		  <div class="card-body">
+		    <table class="table table-hover align-middle">
+				<thead class="table-primary">
+				  <tr>
+				    <th>Event Type</th>
+				    <th>Start Date</th>
+				    <th>End Date</th>
+				  </tr>
+				</thead>
+		      <tbody>
+				<tr th:each="reservation : ${session.user.getReservations()}">
+				  <td>
+				    <span th:text="${reservation.amenityType}"></span>
+				  </td>
+				  <td th:text="${reservation.startDate}"></td>
+				  <td th:text="${reservation.endDate}"></td>
+				</tr>
+		      </tbody>
+		    </table>
+		  </div>
+		</div>
+
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createReservationModal">
+            Create Reservation
+        </button>
+
+        <!-- Modal -->
+<div th:insert="fragments/modal :: modal" th:with="reservation=${reservation}"></div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/jquery/3.0.0/jquery.min.js}"></script>
+<script th:src="@{/webjars/popper.js/1.12.9-1/umd/popper.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.0.0-2/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

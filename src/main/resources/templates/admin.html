@@ -1,0 +1,50 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Panel</title>
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css}"/>
+	<style>
+	  body {
+	    font-family: 'Segoe UI', sans-serif;
+		color:#111;
+	  }
+	  .table-hover tbody tr:hover {
+	    background-color: #f5f5f5;
+	  }
+	  .card {
+	    border-radius: 1rem;
+	  }
+	</style>
+</head>
+<body>
+<div th:insert="fragments/nav :: nav"></div>
+<div class="container" style="padding-top: 10vh;">
+    <h2>Admin Panel - All Reservations</h2>
+    <table class="table table-striped">
+		<!-- Update table headers and data display -->
+		<!-- Update table headers and data display -->
+		<thead>
+		  <tr>
+		    <th>User</th>
+		    <th>Event Type</th>
+		    <th>Start Date</th>
+		    <th>End Date</th>
+		    <th>Created At</th>
+		  </tr>
+		</thead>
+		<tbody>
+		  <tr th:each="reservation : ${reservations}">
+		    <td th:text="${reservation.user.username}"></td>
+		    <td>
+		      <span th:text="${reservation.amenityType == 'POOL' ? 'Marriage' : reservation.amenityType == 'SAUNA' ? 'Birthday' : reservation.amenityType == 'GYM' ? 'Engagement' : reservation.amenityType}"></span>
+		    </td>
+		    <td th:text="${reservation.startDate}"></td>
+		    <td th:text="${reservation.endDate}"></td>
+		    <td th:text="${reservation.dateCreated}"></td>
+		  </tr>
+		</tbody>
+    </table>
+</div>
+</body>
+</html>
